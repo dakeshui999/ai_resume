@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>小姚的 AI 简历</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark: #17251f;
+            --green: #176b4d;
+            --light-green: #dff2e8;
+            --cream: #f5f3ec;
+            --white: #ffffff;
+            --gray: #6d7771;
+            --line: #dce4df;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            color: var(--dark);
+            background:
+                radial-gradient(
+                    circle at 20% 20%,
+                    #e7f2dc,
+                    transparent 35%
+                ),
+                var(--cream);
+            font-family:
+                Arial,
+                "Microsoft YaHei",
+                sans-serif;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        /* 整个页面 */
+        .page {
+            width: 1000px;
+            max-width: calc(100% - 30px);
+            min-height: 650px;
+            margin: 35px auto;
+            overflow: hidden;
+            background-color: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            box-shadow:
+                0 25px 80px rgba(30, 55, 43, 0.12);
+        }
+
+        /* 顶部 */
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 74px;
+            padding: 0 35px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: bold;
+        }
+
+        .logo {
+            display: grid;
+            width: 38px;
+            height: 38px;
+            place-items: center;
+            color: #d9f46c;
+            background-color: var(--dark);
+            border-radius: 50%;
+            font-size: 12px;
+        }
+
+        .online {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray);
+            font-size: 13px;
+        }
+
+        .online-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #48a86c;
+            border-radius: 50%;
+            box-shadow:
+                0 0 0 5px rgba(72, 168, 108, 0.13);
+        }
+
+        /* 第一屏：岗位选择 */
+        #role-screen {
+            display: flex;
+            min-height: 575px;
+            padding: 60px 40px;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .role-content {
+            max-width: 750px;
+        }
+
+        .small-title {
+            margin-bottom: 18px;
+            color: var(--green);
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        #role-screen h1 {
+            margin: 0;
+            font-size: 52px;
+            line-height: 1.25;
+        }
+
+        .role-description {
+            margin: 22px 0 45px;
+            color: var(--gray);
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        /* 三个岗位气泡 */
+        .role-bubbles {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .role-button {
+            min-width: 180px;
+            padding: 18px 25px;
+            border: 1px solid #bdd4c8;
+            border-radius: 999px;
+            color: var(--green);
+            background-color: #f4faf6;
+            cursor: pointer;
+            font-weight: bold;
+            transition:
+                color 0.25s,
+                background-color 0.25s,
+                border-color 0.25s,
+                box-shadow 0.25s,
+                transform 0.25s;
+
+            /* 轻微上下浮动 */
+            animation:
+                bubbleFloat 3.2s ease-in-out infinite;
+        }
+
+        .role-button:nth-child(2) {
+            animation-delay: 0.45s;
+        }
+
+        .role-button:nth-child(3) {
+            animation-delay: 0.9s;
+        }
+
+        .role-button:hover {
+            color: white;
+            background-color: var(--green);
+            border-color: var(--green);
+            box-shadow:
+                0 12px 30px rgba(23, 107, 77, 0.22);
+            transform: translateY(-4px) scale(1.03);
+            animation-play-state: paused;
+        }
+
+        @keyframes bubbleFloat {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-7px);
+            }
+        }
+
+        /* 第二屏：聊天 */
+        #chat-screen {
+            display: none;
+            grid-template-columns: 330px 1fr;
+            min-height: 575px;
+            animation: showChat 0.5s ease;
+        }
+
+        @keyframes showChat {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 左侧个人介绍 */
+        .profile-panel {
+            display: flex;
+            padding: 38px;
+            flex-direction: column;
+            color: white;
+            background-color: var(--dark);
+        }
+
+        .avatar {
+            display: grid;
+            width: 72px;
+            height: 72px;
+            margin-bottom: 25px;
+            place-items: center;
+            color: var(--dark);
+            background-color: #d9f46c;
+            border-radius: 22px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .profile-panel h2 {
+            margin: 0 0 12px;
+            font-size: 30px;
+        }
+
+        .profile-panel p {
+            margin: 0;
+            color: #bfcac4;
+            line-height: 1.8;
+        }
+
+        .selected-role {
+            margin-top: 28px;
+            padding: 13px 15px;
+            color: #d9f46c;
+            background-color: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+        }
+
+        #change-role {
+            margin-top: auto;
+            padding: 12px;
+            border: 1px solid #526159;
+            border-radius: 8px;
+            color: white;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        #change-role:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        /* 右侧聊天窗口 */
+        .chat-panel {
+            display: flex;
+            min-width: 0;
+            flex-direction: column;
+            background-color: #fbfcfb;
+        }
+
+        .chat-title {
+            padding: 24px 28px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .chat-title strong {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 20px;
+        }
+
+        .chat-title span {
+            color: var(--gray);
+            font-size: 13px;
+        }
+
+        /* 消息区域 */
+        #messages {
+            display: flex;
+            height: 380px;
+            padding: 28px;
+            overflow-y: auto;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 14px 17px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .assistant-message {
+            align-self: flex-start;
+            background-color: #edf2ef;
+            border-radius: 5px 16px 16px 16px;
+        }
+
+        .user-message {
+            align-self: flex-end;
+            color: white;
+            background-color: var(--green);
+            border-radius: 16px 5px 16px 16px;
+        }
+
+        .error-message {
+            color: #a93c2b;
+            background-color: #fff0ed;
+        }
+
+        /* 输入区域 */
+        .chat-input {
+            display: flex;
+            margin: auto 25px 25px;
+            padding: 8px;
+            gap: 8px;
+            background-color: white;
+            border: 1px solid #bdc8c2;
+            border-radius: 12px;
+        }
+
+        .chat-input:focus-within {
+            border-color: var(--green);
+            box-shadow:
+                0 0 0 3px rgba(23, 107, 77, 0.1);
+        }
+
+        #question {
+            flex: 1;
+            min-width: 0;
+            padding: 10px;
+            border: none;
+            outline: none;
+            background: transparent;
+        }
+
+        #send-button {
+            width: 45px;
+            height: 45px;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            background-color: var(--green);
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        #send-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* 手机端 */
+        @media (max-width: 750px) {
+            .page {
+                min-height: calc(100vh - 20px);
+                margin: 10px auto;
+                border-radius: 16px;
+            }
+
+            .topbar {
+                height: 65px;
+                padding: 0 20px;
+            }
+
+            #role-screen {
+                min-height: calc(100vh - 85px);
+                padding: 40px 20px;
+            }
+
+            #role-screen h1 {
+                font-size: 38px;
+            }
+
+            .role-bubbles {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .role-button {
+                width: 100%;
+            }
+
+            #chat-screen {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-panel {
+                padding: 22px;
+            }
+
+            .avatar {
+                width: 55px;
+                height: 55px;
+                margin-bottom: 15px;
+                border-radius: 16px;
+                font-size: 22px;
+            }
+
+            .profile-panel h2 {
+                font-size: 24px;
+            }
+
+            .profile-panel p {
+                display: none;
+            }
+
+            .selected-role {
+                margin-top: 15px;
+            }
+
+            #change-role {
+                margin-top: 15px;
+            }
+
+            #messages {
+                height: 360px;
+                padding: 20px;
+            }
+
+            .chat-input {
+                margin: auto 15px 15px;
+            }
+        }
+
+        /* 减少动态效果的系统设置 */
+        @media (prefers-reduced-motion: reduce) {
+            .role-button {
+                animation: none;
+            }
+
+            #chat-screen {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="page">
+
+        <!-- 顶部品牌 -->
+        <header class="topbar">
+
+            <div class="brand">
+                <div class="logo">YF</div>
+                <span>姚飞的 AI 简历</span>
+            </div>
+
+            <div class="online">
+                <span class="online-dot"></span>
+                AI 助手在线
+            </div>
+
+        </header>
+
+        <!-- 第一步：选择岗位 -->
+        <section id="role-screen">
+
+            <div class="role-content">
+
+                <div class="small-title">
+                    WELCOME
+                </div>
+
+                <h1>
+                    请问您想招聘的岗位？
+                </h1>
+
+                <p class="role-description">
+                    选择目标岗位后，小姚会读取对应的 PDF 简历，
+                    并根据真实经历回答您的问题。
+                </p>
+
+                <div class="role-bubbles">
+
+                    <button
+                        class="role-button"
+                        data-resume="data_analyst"
+                        data-role-name="数据分析师"
+                    >
+                        数据分析师
+                    </button>
+
+                    <button
+                        class="role-button"
+                        data-resume="python_engineer"
+                        data-role-name="Python 工程师"
+                    >
+                        Python 工程师
+                    </button>
+
+                    <button
+                        class="role-button"
+                        data-resume="data_operation"
+                        data-role-name="数据运营"
+                    >
+                        数据运营
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- 第二步：聊天页面 -->
+        <section id="chat-screen">
+
+            <!-- 左侧个人介绍 -->
+            <aside class="profile-panel">
+
+                <div class="avatar">
+                    姚
+                </div>
+
+                <h2>我是小姚</h2>
+
+                <p>
+                    欢迎询问我的实习经历、项目经验、
+                    专业技能和岗位匹配情况。
+                </p>
+
+                <div class="selected-role">
+                    当前简历：
+                    <strong id="selected-role-name"></strong>
+                </div>
+
+                <button
+                    id="change-role"
+                    type="button"
+                >
+                    ← 重新选择岗位
+                </button>
+
+            </aside>
+
+            <!-- 右侧聊天 -->
+            <section class="chat-panel">
+
+                <div class="chat-title">
+                    <strong>我是小姚，请提问</strong>
+                    <span>
+                        回答只依据当前选择的 PDF 简历
+                    </span>
+                </div>
+
+                <div id="messages"></div>
+
+                <div class="chat-input">
+
+                    <input
+                        id="question"
+                        type="text"
+                        placeholder="请输入关于简历的问题……"
+                        autocomplete="off"
+                    >
+
+                    <button
+                        id="send-button"
+                        type="button"
+                        aria-label="发送"
+                    >
+                        ↑
+                    </button>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <script>
+        // 当前选择的简历类型
+        let selectedResume = "";
+
+        // 获取页面元素
+        const roleScreen =
+            document.querySelector("#role-screen");
+
+        const chatScreen =
+            document.querySelector("#chat-screen");
+
+        const roleButtons =
+            document.querySelectorAll(".role-button");
+
+        const selectedRoleName =
+            document.querySelector(
+                "#selected-role-name"
+            );
+
+        const changeRoleButton =
+            document.querySelector("#change-role");
+
+        const messages =
+            document.querySelector("#messages");
+
+        const questionInput =
+            document.querySelector("#question");
+
+        const sendButton =
+            document.querySelector("#send-button");
+
+
+        // 清理 AI 返回的 Markdown 符号
+        function cleanAnswer(text) {
+            return text
+                .replace(/\*\*/g, "")
+                .replace(/^#{1,6}\s*/gm, "")
+                .replace(/^\s*[-*]\s+/gm, "• ")
+                .replace(/\n{3,}/g, "\n\n")
+                .trim();
+        }
+
+
+        // 添加一条聊天消息
+        function addMessage(
+            text,
+            role,
+            isError = false
+        ) {
+            const message =
+                document.createElement("div");
+
+            message.className = "message";
+
+            if (role === "user") {
+                message.classList.add(
+                    "user-message"
+                );
+            } else {
+                message.classList.add(
+                    "assistant-message"
+                );
+            }
+
+            if (isError) {
+                message.classList.add(
+                    "error-message"
+                );
+            }
+
+            message.textContent = text;
+
+            messages.appendChild(message);
+
+            // 自动滚动到最新消息
+            messages.scrollTop =
+                messages.scrollHeight;
+
+            return message;
+        }
+
+
+        // 点击岗位气泡
+        for (const button of roleButtons) {
+            button.addEventListener(
+                "click",
+                function () {
+                    selectedResume =
+                        button.dataset.resume;
+
+                    selectedRoleName.textContent =
+                        button.dataset.roleName;
+
+                    // 隐藏岗位选择页面
+                    roleScreen.style.display =
+                        "none";
+
+                    // 显示聊天页面
+                    chatScreen.style.display =
+                        "grid";
+
+                    // 清空之前的消息
+                    messages.innerHTML = "";
+
+                    addMessage(
+                        "你好，我是小姚，请提问。\n\n" +
+                        "当前展示的是“" +
+                        button.dataset.roleName +
+                        "”简历。",
+                        "assistant"
+                    );
+
+                    // 自动聚焦输入框
+                    questionInput.focus();
+                }
+            );
+        }
+
+
+        // 重新选择岗位
+        changeRoleButton.addEventListener(
+            "click",
+            function () {
+                selectedResume = "";
+
+                chatScreen.style.display =
+                    "none";
+
+                roleScreen.style.display =
+                    "flex";
+            }
+        );
+
+
+        // 发送问题
+        async function sendQuestion() {
+            const question =
+                questionInput.value.trim();
+
+            if (question === "") {
+                return;
+            }
+
+            if (selectedResume === "") {
+                addMessage(
+                    "请先选择岗位。",
+                    "assistant",
+                    true
+                );
+
+                return;
+            }
+
+            // 显示用户消息
+            addMessage(
+                question,
+                "user"
+            );
+
+            // 清空输入框
+            questionInput.value = "";
+
+            // 禁止连续点击
+            sendButton.disabled = true;
+
+            // 添加等待消息
+            const loadingMessage =
+                addMessage(
+                    "正在读取简历，请稍等……",
+                    "assistant"
+                );
+
+            try {
+                const response = await fetch(
+                    "/api/chat",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            question: question,
+                            resume_type:
+                                selectedResume
+                        })
+                    }
+                );
+
+                const data =
+                    await response.json();
+
+                // 删除等待消息
+                loadingMessage.remove();
+
+                if (response.ok) {
+                    addMessage(
+                        cleanAnswer(data.answer),
+                        "assistant"
+                    );
+                } else {
+                    addMessage(
+                        "请求失败：" +
+                        (
+                            data.error ||
+                            response.status
+                        ),
+                        "assistant",
+                        true
+                    );
+                }
+
+            } catch (error) {
+                loadingMessage.remove();
+
+                addMessage(
+                    "无法连接 Python 后端：" +
+                    error.message,
+                    "assistant",
+                    true
+                );
+
+            } finally {
+                sendButton.disabled = false;
+                questionInput.focus();
+            }
+        }
+
+
+        // 点击按钮发送
+        sendButton.addEventListener(
+            "click",
+            sendQuestion
+        );
+
+
+        // 按 Enter 发送
+        questionInput.addEventListener(
+            "keydown",
+            function (event) {
+                if (event.key === "Enter") {
+                    sendQuestion();
+                }
+            }
+        );
+    </script>
+
+</body>
+
+</html>

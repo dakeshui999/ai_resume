@@ -1,0 +1,39 @@
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local secrets and environment variables
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# PyCharm / JetBrains
+.idea/
+*.iml
+
+# Test, type-checker and coverage caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Runtime files
+*.log
+*.pid
+instance/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Local extraction/debug output
+resume_debug.txt
